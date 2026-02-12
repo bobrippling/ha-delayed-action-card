@@ -418,6 +418,12 @@ async function setupCustomExtension() {
                 _updateContent(hass, event.data.actions);
             }
         });
+        setupObservers(() => {
+            //console.log("change detected, running html scan");
+            setTimeout(() => {
+                _updateContent(hass, {});
+            }, 250);
+        });
         await getConfig(hass);
         //console.log("getConfig done, applyCardModifications()");
         applyCardModifications(hass);
@@ -427,6 +433,62 @@ async function setupCustomExtension() {
         //console.log("setupCustomExtension(): no HA/hass yet");
         setTimeout(setupCustomExtension, 500);
     }
+}
+function setupObservers(onChange) {
+    setupTabObserver(onChange);
+    const sidelist = assert1(deepQuerySelectorAll(".panels-list .ha-scrollbar"));
+    if (sidelist) {
+        const observer = new MutationObserver((mutations) => {
+            for (const m of mutations) {
+                if (m.type === 'attributes' && m.attributeName === 'class') {
+                    //console.log('delayed-action-card: sidelist change');
+                    setTimeout(() => setupTabObserver(onChange), 250); // let whatever render the tabs, then hook
+                    onChange();
+                    break;
+                }
+            }
+        });
+        observer.observe(sidelist, {
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['class'],
+        });
+    }
+    else {
+        console.error(`delayed-action-card: expected exactly one sidelist`);
+    }
+}
+const observedTabs = new WeakSet();
+function setupTabObserver(onChange) {
+    const tabgroup = assert1(deepQuerySelectorAll("ha-tab-group"));
+    if (!tabgroup) {
+        //console.error(`delayed-action-card: expected 1 ha-tab-group - presuming no tabs`);
+        return;
+    }
+    if (observedTabs.has(tabgroup))
+        return;
+    observedTabs.add(tabgroup);
+    const observer = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+            const tabgroup = m.target;
+            const attr = tabgroup.attributes["active"];
+            const newValue = attr === null || attr === void 0 ? void 0 : attr.value;
+            if (newValue) {
+                //console.log(`delayed-action-card: tab changed to ${newValue}`);
+                onChange();
+            }
+            else {
+                console.error("delayed-action-card: couldn't get active attr of tab group");
+            }
+        }
+    });
+    observer.observe(tabgroup, {
+        attributes: true,
+        attributeFilter: ['active'],
+    });
+}
+function assert1(array) {
+    return array.length === 1 ? array[0] : null;
 }
 function getEntityActions(entityId) {
     var _a;
