@@ -37,7 +37,7 @@ https://github.com/bhuebschen/delayed-action-card/assets/1864448/29967331-d993-4
 1. Download the 'delayed-action-card.js' from the latest [release][release-url] (with right click, save link as)
 1. Place the downloaded file on your Home Assistant machine in the `config/www` folder (when there is no `www` folder in the folder where your `configuration.yaml` file is, create it and place the file there)
 1. In Home Assistant go to `Configuration->Lovelace Dashboards->Resources` (When there is no `resources` tag on the `Lovelace Dashboard` page, enable advanced mode in your account settings, and retry this step)
-1. Add a new resource
+1. Add a new resource (if the resource already exists, open it and hit "Update")
    1. Url = `/local/delayed-action-card.js`
    1. Resource type = `module`
 1. Force refresh the Home Assistant page (<kbd>Ctrl</kbd> + <kbd>F5</kbd> / (<kbd>Shift</kbd> +) <kbd>⌘</kbd> + <kbd>R</kbd>)
