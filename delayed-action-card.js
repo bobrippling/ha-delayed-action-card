@@ -583,7 +583,16 @@ function getEntityActions(entityId) {
 }
 function openDialog(hass, entityId, alreadyScheduled) {
     var _a;
-    const dialog = document.createElement("ha-dialog");
+    const dialogId = "delayed-action-dialog";
+
+    const haEl = document.querySelector("home-assistant");
+    let dialog = haEl.shadowRoot.querySelector(`#${dialogId}`);
+    if(!dialog){
+        dialog = haEl.shadowRoot.createElement("ha-dialog");
+        dialog.setAttribute("id", dialogId);
+        haEl.shadowRoot.appendChild(dialog);
+    }
+
     dialog.open = true;
     const dialogHeader = document.createElement("div");
     dialogHeader.style.display = "flex";
@@ -771,8 +780,9 @@ function openDialog(hass, entityId, alreadyScheduled) {
         contentDiv.appendChild(secondaryButton);
     }
 
+    if(dialog.childNodes[0])
+        dialog.removeChild(dialog.childNodes[0]);
     dialog.appendChild(content);
-    document.querySelector("home-assistant").shadowRoot.appendChild(dialog);
     const delayHours = content.querySelector("#delayHours");
     const delayMinutes = content.querySelector("#delayMinutes");
     const delaySeconds = content.querySelector("#delaySeconds");
