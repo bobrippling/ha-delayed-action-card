@@ -719,8 +719,7 @@ function openDialog(hass, entityId, alreadyScheduled) {
           <p style="font-size: 0.8em; color: var(--error-color); display:none" id="error"></p>
         </div>
       `;
-    const primaryButton = document.createElement("mwc-button");
-    primaryButton.setAttribute("slot", "primaryAction");
+    const primaryButton = document.createElement("ha-button");
     primaryButton.id = "submitButton";
     primaryButton.innerText = "Submit";
     primaryButton.addEventListener("click", () => {
@@ -760,14 +759,19 @@ function openDialog(hass, entityId, alreadyScheduled) {
             .shadowRoot.querySelector("ha-dialog")
             .remove();
     }
-    const secondaryButton = document.createElement("mwc-button");
-    secondaryButton.setAttribute("slot", "secondaryAction");
-    secondaryButton.id = "submitButton";
+    const secondaryButton = document.createElement("ha-button");
+    secondaryButton.setAttribute("appearance", "plain"); // for the cancel display
+    secondaryButton.id = "cancelButton";
     secondaryButton.innerText = "Cancel";
     secondaryButton.addEventListener("click", closeDialog);
+
+    {
+        const contentDiv = content.querySelector(".custom-dialog-content");
+        contentDiv.appendChild(primaryButton);
+        contentDiv.appendChild(secondaryButton);
+    }
+
     dialog.appendChild(content);
-    dialog.appendChild(secondaryButton);
-    dialog.appendChild(primaryButton);
     document.querySelector("home-assistant").shadowRoot.appendChild(dialog);
     const delayHours = content.querySelector("#delayHours");
     const delayMinutes = content.querySelector("#delayMinutes");
