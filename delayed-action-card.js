@@ -591,6 +591,9 @@ function openDialog(hass, entityId, alreadyScheduled) {
         dialog = haEl.shadowRoot.createElement("ha-dialog");
         dialog.setAttribute("id", dialogId);
         haEl.shadowRoot.appendChild(dialog);
+
+        // this should mean we always re-create each time:
+        dialog.addEventListener("closed", closeDialog);
     }
 
     dialog.open = true;
@@ -766,7 +769,7 @@ function openDialog(hass, entityId, alreadyScheduled) {
         document
             .querySelector("home-assistant")
             .shadowRoot.querySelector("ha-dialog")
-            .remove();
+            ?.remove();
     }
     const secondaryButton = document.createElement("ha-button");
     secondaryButton.setAttribute("appearance", "plain"); // for the cancel display
