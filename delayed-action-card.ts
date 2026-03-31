@@ -772,7 +772,19 @@ function getEntityActions(entityId: EntityId) {
 }
 
 function openDialog(hass: Hass, entityId: EntityId, alreadyScheduled: boolean) {
-  const dialog = document.createElement("ha-dialog") as HTMLDialogElement;
+  const dialogId = "delayed-action-dialog";
+
+  const haEl = document.querySelector("home-assistant");
+  let dialog = haEl.shadowRoot.querySelector(`#${dialogId}`);
+  if(!dialog){
+      dialog = haEl.shadowRoot.createElement("ha-dialog");
+      dialog.setAttribute("id", dialogId);
+      haEl.shadowRoot.appendChild(dialog);
+
+      // this should mean we always re-create each time:
+      dialog.addEventListener("closed", closeDialog);
+  }
+
   dialog.open = true;
 
   const dialogHeader = document.createElement("div");
@@ -914,11 +926,12 @@ function openDialog(hass: Hass, entityId: EntityId, alreadyScheduled: boolean) {
           <p style="font-size: 0.8em; color: var(--error-color); display:none" id="error"></p>
         </div>
       `;
-    const primaryButton = document.createElement("mwc-button");
-    primaryButton.setAttribute("slot", "primaryAction");
+
+    const primaryButton = document.createElement("ha-button");
     primaryButton.id = "submitButton";
     primaryButton.innerText = "Submit";
     primaryButton.addEventListener("click", () => {
+
     const hours = parseInt(delayHours.value, 10) || 0;
     const minutes = parseInt(delayMinutes.value, 10) || 0;
     const seconds = parseInt(delaySeconds.value, 10) || 0;
@@ -959,19 +972,25 @@ function openDialog(hass: Hass, entityId: EntityId, alreadyScheduled: boolean) {
     document
       .querySelector("home-assistant")!
       .shadowRoot!.querySelector("ha-dialog")!
-      .remove();
+      ?.remove();
   }
 
-  const secondaryButton = document.createElement("mwc-button");
-  secondaryButton.setAttribute("slot", "secondaryAction");
-  secondaryButton.id = "submitButton";
+  const secondaryButton = document.createElement("ha-button");
+  secondaryButton.setAttribute("appearance", "plain"); // for the cancel display
+  secondaryButton.id = "cancelButton";
   secondaryButton.innerText = "Cancel";
   secondaryButton.addEventListener("click", closeDialog);
 
+  {
+    const contentDiv = content.querySelector(".custom-dialog-content");
+    contentDiv.appendChild(primaryButton);
+    contentDiv.appendChild(secondaryButton);
+  }
+
+  if(dialog.childNodes[0])
+    dialog.removeChild(dialog.childNodes[0]);
+
   dialog.appendChild(content);
-  dialog.appendChild(secondaryButton);
-  dialog.appendChild(primaryButton);
-  document.querySelector("home-assistant")!.shadowRoot!.appendChild(dialog);
 
   const delayHours = content.querySelector("#delayHours") as HTMLInputElement;
   const delayMinutes = content.querySelector("#delayMinutes") as HTMLInputElement;
