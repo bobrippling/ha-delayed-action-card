@@ -914,11 +914,11 @@ function openDialog(hass: Hass, entityId: EntityId, alreadyScheduled: boolean) {
           <p style="font-size: 0.8em; color: var(--error-color); display:none" id="error"></p>
         </div>
       `;
-  const primaryButton = document.createElement("mwc-button");
-  primaryButton.setAttribute("slot", "primaryAction");
-  primaryButton.id = "submitButton";
-  primaryButton.innerText = "Submit";
-  primaryButton.addEventListener("click", () => {
+    const primaryButton = document.createElement("mwc-button");
+    primaryButton.setAttribute("slot", "primaryAction");
+    primaryButton.id = "submitButton";
+    primaryButton.innerText = "Submit";
+    primaryButton.addEventListener("click", () => {
     const hours = parseInt(delayHours.value, 10) || 0;
     const minutes = parseInt(delayMinutes.value, 10) || 0;
     const seconds = parseInt(delaySeconds.value, 10) || 0;
