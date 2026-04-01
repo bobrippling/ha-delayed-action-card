@@ -584,18 +584,16 @@ function getEntityActions(entityId) {
 function openDialog(hass, entityId, alreadyScheduled) {
     var _a;
     const dialogId = "delayed-action-dialog";
-
     const haEl = document.querySelector("home-assistant");
-    let dialog = haEl.shadowRoot.querySelector(`#${dialogId}`);
-    if(!dialog){
-        dialog = haEl.shadowRoot.createElement("ha-dialog");
+    const haShadow = haEl.shadowRoot;
+    let dialog = haShadow.querySelector(`#${dialogId}`);
+    if (!dialog) {
+        dialog = haShadow.createElement("ha-dialog");
         dialog.setAttribute("id", dialogId);
-        haEl.shadowRoot.appendChild(dialog);
-
+        haShadow.appendChild(dialog);
         // this should mean we always re-create each time:
         dialog.addEventListener("closed", closeDialog);
     }
-
     dialog.open = true;
     const dialogHeader = document.createElement("div");
     dialogHeader.style.display = "flex";
@@ -766,24 +764,22 @@ function openDialog(hass, entityId, alreadyScheduled) {
         closeDialog();
     });
     function closeDialog() {
-        document
+        var _a;
+        (_a = document
             .querySelector("home-assistant")
-            .shadowRoot.querySelector("ha-dialog")
-            ?.remove();
+            .shadowRoot.querySelector("ha-dialog")) === null || _a === void 0 ? void 0 : _a.remove();
     }
     const secondaryButton = document.createElement("ha-button");
     secondaryButton.setAttribute("appearance", "plain"); // for the cancel display
     secondaryButton.id = "cancelButton";
     secondaryButton.innerText = "Cancel";
     secondaryButton.addEventListener("click", closeDialog);
-
     {
         const contentDiv = content.querySelector(".custom-dialog-content");
         contentDiv.appendChild(primaryButton);
         contentDiv.appendChild(secondaryButton);
     }
-
-    if(dialog.childNodes[0])
+    if (dialog.childNodes[0])
         dialog.removeChild(dialog.childNodes[0]);
     dialog.appendChild(content);
     const delayHours = content.querySelector("#delayHours");

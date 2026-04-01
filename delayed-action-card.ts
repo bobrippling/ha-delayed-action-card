@@ -774,18 +774,19 @@ function getEntityActions(entityId: EntityId) {
 function openDialog(hass: Hass, entityId: EntityId, alreadyScheduled: boolean) {
   const dialogId = "delayed-action-dialog";
 
-  const haEl = document.querySelector("home-assistant");
-  let dialog = haEl.shadowRoot.querySelector(`#${dialogId}`);
+  const haEl = document.querySelector("home-assistant")!;
+  const haShadow = haEl.shadowRoot as unknown as Document;
+  let dialog = haShadow.querySelector(`#${dialogId}`);
   if(!dialog){
-      dialog = haEl.shadowRoot.createElement("ha-dialog");
+      dialog = haShadow.createElement("ha-dialog");
       dialog.setAttribute("id", dialogId);
-      haEl.shadowRoot.appendChild(dialog);
+      haShadow.appendChild(dialog);
 
       // this should mean we always re-create each time:
       dialog.addEventListener("closed", closeDialog);
   }
 
-  dialog.open = true;
+  (dialog as any).open = true;
 
   const dialogHeader = document.createElement("div");
   dialogHeader.style.display = "flex";
@@ -982,7 +983,7 @@ function openDialog(hass: Hass, entityId: EntityId, alreadyScheduled: boolean) {
   secondaryButton.addEventListener("click", closeDialog);
 
   {
-    const contentDiv = content.querySelector(".custom-dialog-content");
+    const contentDiv = content.querySelector(".custom-dialog-content")!;
     contentDiv.appendChild(primaryButton);
     contentDiv.appendChild(secondaryButton);
   }
