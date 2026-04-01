@@ -910,7 +910,7 @@ function openDialog(hass: Hass, entityId: EntityId, alreadyScheduled: boolean) {
             </div>
           </div>
           <label for="delayDate">or start at</label>
-          <input id="delayDate" type="datetime-local">
+          <input id="delayDate" type="datetime-local">${/*HERE?*/''}
           <p style="font-size: 0.8em; color: var(--error-color); display:none" id="error"></p>
         </div>
       `;
@@ -946,6 +946,7 @@ function openDialog(hass: Hass, entityId: EntityId, alreadyScheduled: boolean) {
     }
 
     if (date) {
+      // HERE?
       config.datetime = date;
     } else {
       config.delay = delay;
@@ -1132,7 +1133,7 @@ class DelayedActionCard extends HTMLElement {
                 ? "toggle"
                 : task.action
             }</span>
-            <span>${new Date(task.due).toLocaleString()}</span>
+            <span>${/*HERE?*/new Date(task.due).toLocaleString()}</span>
             <mwc-button class="warning deleteDelayedAction" outlined data-entity="${entityId}" data-task="${
           task.task_id
         }">Cancel</mwc-button>
