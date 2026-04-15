@@ -57,12 +57,13 @@ function deepQuerySelectorAll(selector, rootNode = document.body) {
     return nodes;
 }
 function extendCard(element, hass, config, tasks, entityId) {
+    var _a;
     if (element.querySelector(".cornerButton")) {
         const innerDiv = element.querySelector(".cornerButton div");
         // Überprüfen, ob die Entität in den Tasks enthalten ist und das innerDiv entsprechend einfärben
         if (tasks &&
             Object.values(tasks).length > 0 &&
-            element.config.entity === entityId) {
+            ((_a = element.config) === null || _a === void 0 ? void 0 : _a.entity) === entityId) {
             innerDiv.style.backgroundColor = "var(--accent-color)"; // Task existiert
             innerDiv.className = "blink";
         }
@@ -75,6 +76,7 @@ function extendCard(element, hass, config, tasks, entityId) {
     cardElements(element, hass, config);
 }
 function extendMushroomCard(element, hass, config, tasks, entityId) {
+    var _a;
     const container = element.shadowRoot
         .querySelector("ha-card mushroom-card mushroom-state-item")
         .shadowRoot.querySelector(".container");
@@ -82,7 +84,7 @@ function extendMushroomCard(element, hass, config, tasks, entityId) {
         const innerDiv = container.querySelector(".cornerButton div");
         if (tasks &&
             Object.values(tasks).length > 0 &&
-            element.config.entity === entityId) {
+            ((_a = element.config) === null || _a === void 0 ? void 0 : _a.entity) === entityId) {
             innerDiv.style.backgroundColor = "var(--accent-color)";
             innerDiv.className = "blink";
         }
@@ -95,12 +97,13 @@ function extendMushroomCard(element, hass, config, tasks, entityId) {
     cardElements(container, hass, config, '-6px');
 }
 function extendButtonCard(element, hass, config, tasks, entityId) {
+    var _a;
     const container = element.shadowRoot.querySelector("ha-card"); // ha-ripple")
     if (container.querySelector(".cornerButton")) {
         const innerDiv = container.querySelector(".cornerButton div");
         if (tasks &&
             Object.values(tasks).length > 0 &&
-            element.config.entity === entityId) {
+            ((_a = element.config) === null || _a === void 0 ? void 0 : _a.entity) === entityId) {
             innerDiv.style.backgroundColor = "var(--accent-color)";
             innerDiv.className = "blink";
         }
@@ -113,6 +116,7 @@ function extendButtonCard(element, hass, config, tasks, entityId) {
     cardElements(container, hass, config, "-6px");
 }
 function extendTileCard(element, hass, config, tasks, entityId) {
+    var _a;
     const haCard = element.shadowRoot.querySelector("ha-card");
     let container;
     let resizedButton = false;
@@ -131,7 +135,7 @@ function extendTileCard(element, hass, config, tasks, entityId) {
         }
         if (tasks &&
             Object.values(tasks).length > 0 &&
-            element.config.entity === entityId) {
+            ((_a = element.config) === null || _a === void 0 ? void 0 : _a.entity) === entityId) {
             innerDiv.style.backgroundColor = "var(--accent-color)";
             innerDiv.className = "blink";
         }
@@ -285,6 +289,7 @@ function startsWithAny(entity, array) {
     return array.some((prefix) => entity.startsWith(prefix));
 }
 function findAndExtendCards(element, hass, tasks, entityId) {
+    var _a, _b, _c, _d;
     if (element.shadowRoot) {
         let cardElements;
         const homeAssistant = document.querySelector("home-assistant");
@@ -299,8 +304,9 @@ function findAndExtendCards(element, hass, tasks, entityId) {
                             let elem = card.querySelectorAll("#states hui-toggle-entity-row, #states hui-cover-entity-row");
                             if (elem.length > 0) {
                                 elem.forEach((e) => {
+                                    var _a;
                                     let rowElement = e.shadowRoot.querySelector("hui-generic-entity-row, hui-toggle-entity-row");
-                                    if (rowElement.config.hasOwnProperty("entity")
+                                    if (((_a = rowElement.config) === null || _a === void 0 ? void 0 : _a.hasOwnProperty("entity"))
                                         && rowElement.config.entity !== undefined
                                         && startsWithAny(rowElement.config.entity, config.domains)) {
                                         extendCard(rowElement, hass, {
@@ -313,8 +319,9 @@ function findAndExtendCards(element, hass, tasks, entityId) {
                             elem = card.querySelectorAll("#states hui-toggle-entity-row, #states hui-cover-entity-row");
                             if (elem.length > 0) {
                                 elem.forEach((e) => {
+                                    var _a;
                                     let rowElement = e.shadowRoot.querySelector("hui-generic-entity-row, hui-select-entity-row");
-                                    if (rowElement.config.hasOwnProperty("entity")
+                                    if (((_a = rowElement.config) === null || _a === void 0 ? void 0 : _a.hasOwnProperty("entity"))
                                         && rowElement.config.entity !== undefined
                                         && startsWithAny(rowElement.config.entity, config.domains)) {
                                         extendCard(rowElement, hass, {
@@ -329,7 +336,7 @@ function findAndExtendCards(element, hass, tasks, entityId) {
                     break;
                 case "HUI-BUTTON-CARD":
                     // ButtonCard
-                    if (element.config.hasOwnProperty("entity")
+                    if (((_a = element.config) === null || _a === void 0 ? void 0 : _a.hasOwnProperty("entity"))
                         && element.config.entity !== undefined
                         && startsWithAny(element.config.entity, config.domains)) {
                         extendButtonCard(element, hass, {
@@ -343,7 +350,7 @@ function findAndExtendCards(element, hass, tasks, entityId) {
                 case "HUI-COVER-CARD":
                 case "HUI-LIGHT-CARD":
                 case "HUI-TILE-CARD":
-                    if (element.config.hasOwnProperty("entity")
+                    if (((_b = element.config) === null || _b === void 0 ? void 0 : _b.hasOwnProperty("entity"))
                         && element.config.entity !== undefined
                         && startsWithAny(element.config.entity, config.domains)) {
                         extendTileCard(element, hass, {
@@ -362,7 +369,7 @@ function findAndExtendCards(element, hass, tasks, entityId) {
                 case "MUSHROOM-VACUUM-CARD":
                 case "MUSHROOM-ENTITY-CARD":
                 case "MUSHROOM-SELECT-CARD":
-                    if (element.config.hasOwnProperty("entity")
+                    if (((_c = element.config) === null || _c === void 0 ? void 0 : _c.hasOwnProperty("entity"))
                         && element.config.entity !== undefined
                         && startsWithAny(element.config.entity, config.domains)) {
                         extendMushroomCard(element, hass, {
@@ -373,7 +380,7 @@ function findAndExtendCards(element, hass, tasks, entityId) {
                     break;
                 case "MUSHROOM-TEMPLATE-BADGE":
                 case "HUI-ENTITY-BADGE":
-                    if (element.config.hasOwnProperty("entity")
+                    if (((_d = element.config) === null || _d === void 0 ? void 0 : _d.hasOwnProperty("entity"))
                         && element.config.entity !== undefined
                         && startsWithAny(element.config.entity, config.domains)) {
                         const targetElement = element.shadowRoot.children[0];
