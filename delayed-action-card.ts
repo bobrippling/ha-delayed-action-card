@@ -404,8 +404,9 @@ function findAndExtendCards(element: HassElement, hass: Hass, tasks: Tasks, enti
                     "hui-generic-entity-row, hui-toggle-entity-row"
                   ) as HassElement;
                   if (
-                    rowElement.config.hasOwnProperty("entity") && rowElement.config.entity !== undefined &&
-                    startsWithAny(
+                    rowElement.config.hasOwnProperty("entity")
+                    && rowElement.config.entity !== undefined
+                    && startsWithAny(
                       rowElement.config.entity,
                       config.domains
                     )
@@ -430,8 +431,9 @@ function findAndExtendCards(element: HassElement, hass: Hass, tasks: Tasks, enti
                     "hui-generic-entity-row, hui-select-entity-row"
                   ) as HassElement;
                   if (
-                    rowElement.config.hasOwnProperty("entity") && rowElement.config.entity !== undefined &&
-                    startsWithAny(
+                    rowElement.config.hasOwnProperty("entity")
+                    && rowElement.config.entity !== undefined
+                    && startsWithAny(
                       rowElement.config.entity,
                       config.domains
                     )
@@ -455,8 +457,9 @@ function findAndExtendCards(element: HassElement, hass: Hass, tasks: Tasks, enti
         case "HUI-BUTTON-CARD":
           // ButtonCard
           if (
-            element.config.hasOwnProperty("entity") && element.config.entity !== undefined &&
-            startsWithAny(
+            element.config.hasOwnProperty("entity")
+            && element.config.entity !== undefined
+            && startsWithAny(
               element.config.entity,
               config.domains
             )
@@ -479,8 +482,9 @@ function findAndExtendCards(element: HassElement, hass: Hass, tasks: Tasks, enti
         case "HUI-LIGHT-CARD":
         case "HUI-TILE-CARD":
           if (
-            element.config.hasOwnProperty("entity") && element.config.entity !== undefined &&
-            startsWithAny(
+            element.config.hasOwnProperty("entity")
+            && element.config.entity !== undefined
+            && startsWithAny(
               element.config.entity,
               config.domains
             )
@@ -508,8 +512,9 @@ function findAndExtendCards(element: HassElement, hass: Hass, tasks: Tasks, enti
         case "MUSHROOM-ENTITY-CARD":
         case "MUSHROOM-SELECT-CARD":
           if (
-            element.config.hasOwnProperty("entity") && element.config.entity !== undefined &&
-            startsWithAny(
+            element.config.hasOwnProperty("entity")
+            && element.config.entity !== undefined
+            && startsWithAny(
               element.config.entity,
               config.domains
             )
@@ -529,8 +534,9 @@ function findAndExtendCards(element: HassElement, hass: Hass, tasks: Tasks, enti
         case "MUSHROOM-TEMPLATE-BADGE":
         case "HUI-ENTITY-BADGE":
           if (
-            element.config.hasOwnProperty("entity") && element.config.entity !== undefined &&
-            startsWithAny(
+            element.config.hasOwnProperty("entity")
+            && element.config.entity !== undefined
+            && startsWithAny(
               element.config.entity,
               config.domains
             )

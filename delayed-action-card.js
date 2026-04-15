@@ -300,8 +300,9 @@ function findAndExtendCards(element, hass, tasks, entityId) {
                             if (elem.length > 0) {
                                 elem.forEach((e) => {
                                     let rowElement = e.shadowRoot.querySelector("hui-generic-entity-row, hui-toggle-entity-row");
-                                    if (rowElement.config.hasOwnProperty("entity") && rowElement.config.entity !== undefined &&
-                                        startsWithAny(rowElement.config.entity, config.domains)) {
+                                    if (rowElement.config.hasOwnProperty("entity")
+                                        && rowElement.config.entity !== undefined
+                                        && startsWithAny(rowElement.config.entity, config.domains)) {
                                         extendCard(rowElement, hass, {
                                             entity: rowElement.config.entity,
                                         }, tasks, entityId);
@@ -313,8 +314,9 @@ function findAndExtendCards(element, hass, tasks, entityId) {
                             if (elem.length > 0) {
                                 elem.forEach((e) => {
                                     let rowElement = e.shadowRoot.querySelector("hui-generic-entity-row, hui-select-entity-row");
-                                    if (rowElement.config.hasOwnProperty("entity") && rowElement.config.entity !== undefined &&
-                                        startsWithAny(rowElement.config.entity, config.domains)) {
+                                    if (rowElement.config.hasOwnProperty("entity")
+                                        && rowElement.config.entity !== undefined
+                                        && startsWithAny(rowElement.config.entity, config.domains)) {
                                         extendCard(rowElement, hass, {
                                             entity: rowElement.config.entity,
                                         }, tasks, entityId);
@@ -327,8 +329,9 @@ function findAndExtendCards(element, hass, tasks, entityId) {
                     break;
                 case "HUI-BUTTON-CARD":
                     // ButtonCard
-                    if (element.config.hasOwnProperty("entity") && element.config.entity !== undefined &&
-                        startsWithAny(element.config.entity, config.domains)) {
+                    if (element.config.hasOwnProperty("entity")
+                        && element.config.entity !== undefined
+                        && startsWithAny(element.config.entity, config.domains)) {
                         extendButtonCard(element, hass, {
                             entity: element.config.entity,
                         }, tasks, entityId);
@@ -340,8 +343,9 @@ function findAndExtendCards(element, hass, tasks, entityId) {
                 case "HUI-COVER-CARD":
                 case "HUI-LIGHT-CARD":
                 case "HUI-TILE-CARD":
-                    if (element.config.hasOwnProperty("entity") && element.config.entity !== undefined &&
-                        startsWithAny(element.config.entity, config.domains)) {
+                    if (element.config.hasOwnProperty("entity")
+                        && element.config.entity !== undefined
+                        && startsWithAny(element.config.entity, config.domains)) {
                         extendTileCard(element, hass, {
                             entity: element.config.entity,
                         }, tasks, entityId);
@@ -358,8 +362,9 @@ function findAndExtendCards(element, hass, tasks, entityId) {
                 case "MUSHROOM-VACUUM-CARD":
                 case "MUSHROOM-ENTITY-CARD":
                 case "MUSHROOM-SELECT-CARD":
-                    if (element.config.hasOwnProperty("entity") && element.config.entity !== undefined &&
-                        startsWithAny(element.config.entity, config.domains)) {
+                    if (element.config.hasOwnProperty("entity")
+                        && element.config.entity !== undefined
+                        && startsWithAny(element.config.entity, config.domains)) {
                         extendMushroomCard(element, hass, {
                             entity: element.config.entity,
                         }, tasks, entityId);
@@ -368,8 +373,9 @@ function findAndExtendCards(element, hass, tasks, entityId) {
                     break;
                 case "MUSHROOM-TEMPLATE-BADGE":
                 case "HUI-ENTITY-BADGE":
-                    if (element.config.hasOwnProperty("entity") && element.config.entity !== undefined &&
-                        startsWithAny(element.config.entity, config.domains)) {
+                    if (element.config.hasOwnProperty("entity")
+                        && element.config.entity !== undefined
+                        && startsWithAny(element.config.entity, config.domains)) {
                         const targetElement = element.shadowRoot.children[0];
                         extendBadge(targetElement, hass, {
                             entity: element.config.entity,
