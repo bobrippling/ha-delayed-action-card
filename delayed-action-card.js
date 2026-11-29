@@ -217,15 +217,29 @@
         n.textContent = text; for (const [k, v] of Object.entries(attrs))
         n.setAttribute(k, String(v)); return n; }
     class TaskStore extends EventTarget {
-        constructor() { super(); this.tasks = {}; this.domains = DEFAULT_DOMAINS; this.hass = null; this.connection = null; this.generation = 0; this.unsubs = []; this.error = ''; this.ready = false; }
+        constructor() { super(); this.tasks = {}; this.domains = DEFAULT_DOMAINS; this.hass = null; this.connection = null; this.generation = 0; this.unsubs = []; this.error = ''; this.ready = false; this.subscribeForbidden = false; }
         changed() { this.dispatchEvent(new Event('change')); }
         async bind(hass) { if (!hass?.connection)
             return; this.hass = hass; if (this.connection === hass.connection)
             return; this.disconnect(); this.hass = hass; this.connection = hass.connection; const generation = this.generation; try {
+            if (this.subscribeForbidden) {
+                return;
+            }
             for (const [type, callback] of [[EVENT, event => { this.tasks = event.data?.actions || {}; this.error = ''; this.ready = true; this.changed(); }], [CONFIG_EVENT, event => { if (Array.isArray(event.data?.domains))
                         this.domains = event.data.domains; this.changed(); }]]) {
-                const unsub = await hass.connection.subscribeEvents(e => { if (generation === this.generation)
-                    callback(e); }, type);
+                let unsub;
+                try {
+                    unsub = await hass.connection.subscribeEvents(e => { if (generation === this.generation)
+                        callback(e); }, type);
+                }
+                catch (e) {
+                    if (generation !== this.generation)
+                        return;
+                    this.subscribeForbidden = true;
+                    this.disconnect();
+                    this.report(e);
+                    return;
+                }
                 if (generation !== this.generation) {
                     unsub();
                     return;
