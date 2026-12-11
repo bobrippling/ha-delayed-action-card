@@ -192,7 +192,9 @@
         case 'bottom': return { x, y: r.bottom + offset };
         default: return { x: r.right + offset, y };
     } }
-    function indicatorPosition(r, p, offset = 0) { return anchorPosition(r, p, offset - 6); }
+    // Extra outward shift, in CSS pixels, for indicators on a card's right edge.
+    let RIGHT_SHIFT = 16;
+    function indicatorPosition(r, p, offset = 0) { return anchorPosition(r, p, offset - 6 + (p === 'right' ? RIGHT_SHIFT : 0)); }
     function actionsFor(hass, entity) { const d = entityDomain(entity), available = hass.services?.[d]; return (SERVICES[d] || []).filter(a => !available || Object.hasOwn(available, a)); }
     function buildPayload(entity, action, mode, value, option) { const p = { entity_id: entity, action }; if (mode === 'delay') {
         if (!Number.isSafeInteger(value) || value < 0)
